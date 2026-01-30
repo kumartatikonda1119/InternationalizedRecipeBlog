@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f5;
+  --foreground: #1a1a2e;
+  --primary: #e94560;
+  --primary-dark: #c73e54;
+  --secondary: #0f3460;
+  --accent: #f39c12;
+  --accent-light: #f5b041;
+  --warm-cream: #fef9f3;
+  --warm-orange: #ff6b35;
+  --sage-green: #7cb342;
+  --burgundy: #8b2635;
+  --golden: #d4a574;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    var(--warm-cream) 0%,
+    #fff5eb 50%,
+    #ffecd2 100%
+  );
+  color: var(--foreground);
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--burgundy) 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--warm-orange) 50%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effects */
+.recipe-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.recipe-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--warm-orange) 100%
+  );
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark) 0%,
+    var(--primary) 100%
+  );
+  box-shadow: 0 6px 20px rgba(233, 69, 96, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Hero gradient overlay */
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(233, 69, 96, 0.9) 0%,
+    rgba(255, 107, 53, 0.85) 50%,
+    rgba(243, 156, 18, 0.8) 100%
+  );
+}
+
+/* Section backgrounds */
+.section-warm {
+  background: linear-gradient(180deg, var(--warm-cream) 0%, #ffffff 100%);
+}
+
+.section-gradient {
+  background: linear-gradient(135deg, #fff5eb 0%, #ffecd2 50%, #fcb69f 100%);
+}
+
+/* Tag styles */
+.tag-easy {
+  background: linear-gradient(135deg, #a8e6cf 0%, #7cb342 100%);
+  color: white;
+}
+
+.tag-medium {
+  background: linear-gradient(135deg, #ffd93d 0%, #f39c12 100%);
+  color: #333;
+}
+
+.tag-hard {
+  background: linear-gradient(135deg, #ff6b6b 0%, #c73e54 100%);
+  color: white;
+}
+
+/* Animated underline for links */
+.animated-underline {
+  position: relative;
+}
+
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Pulse animation for featured badge */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+  }
+}
+
+.featured-badge {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Print Styles */
+@media print {
+  /* Hide non-essential elements when printing */
+  .no-print,
+  header,
+  footer,
+  [data-testid="comments-list"],
+  [data-testid="language-switcher"],
+  nav {
+    display: none !important;
+  }
+
+  /* Optimize page breaks */
+  article {
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+
+  img {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure good contrast for printing */
+  body {
+    background: white;
+    color: black;
+  }
+
+  /* Remove shadows and borders that don't print well */
+  * {
+    box-shadow: none !important;
+  }
+}
